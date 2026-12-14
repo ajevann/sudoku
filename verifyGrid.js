@@ -36,8 +36,63 @@ module.exports = function(grid){
     }
   }
 
+  // Check uniqueness of values in each unit
+  if (!verifyUnitsUnique(grid)){
+    return false;
+  }
+
   if (grid[0][0]._trueValue > 0){
     return verifyGridAgainstTrueValues(grid);
+  }
+
+  return true;
+}
+
+function verifyUnitsUnique(grid){
+  // Check rows
+  for(var row = 0; row < 9; row++){
+    var seen = {};
+    for(var col = 0; col < 9; col++){
+      var val = grid[row][col].value;
+      if(val > 0){
+        if(seen[val]){
+          return false;
+        }
+        seen[val] = true;
+      }
+    }
+  }
+
+  // Check columns
+  for(var col = 0; col < 9; col++){
+    var seen = {};
+    for(var row = 0; row < 9; row++){
+      var val = grid[row][col].value;
+      if(val > 0){
+        if(seen[val]){
+          return false;
+        }
+        seen[val] = true;
+      }
+    }
+  }
+
+  // Check subgrids
+  for(var subgridRow = 0; subgridRow < 3; subgridRow++){
+    for(var subgridCol = 0; subgridCol < 3; subgridCol++){
+      var seen = {};
+      for(var r = 0; r < 3; r++){
+        for(var c = 0; c < 3; c++){
+          var val = grid[subgridRow * 3 + r][subgridCol * 3 + c].value;
+          if(val > 0){
+            if(seen[val]){
+              return false;
+            }
+            seen[val] = true;
+          }
+        }
+      }
+    }
   }
 
   return true;
